@@ -30,7 +30,7 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 - Presentation tier decision: Implement React routes and a shared API client in `octofit-tracker/frontend/src`. Keep fetching and response-state handling in the presentation components, with each route rendering loading, success, empty, and accessible error states.
 - Logic tier decision: Keep Express routing and HTTP validation in `octofit-tracker/backend/src/app.ts` or colocated route handlers, and isolate database queries behind Mongoose models and small service helpers. Return deliberate 4xx responses for client input and missing resources instead of exposing Mongoose cast errors or 500 responses.
-- Data tier decision: Implement required Mongoose schemas and seed data under `octofit-tracker/backend/src/models` and `octofit-tracker/backend/src/scripts/seed.ts`. Preserve existing unrelated records, seed or update the representative OctoFit fixtures deterministically, and make repeated seeding idempotent.
+- Data tier decision: Implement required Mongoose schemas and seed data under `octofit-tracker/backend/src/models` and `octofit-tracker/backend/src/scripts/seed.ts`. Use Mongoose models for database operations rather than raw MongoDB scripts. Seed representative fixtures for all four capabilities: activities, teams, leaderboard totals through activity points, and personalized workout suggestions. Preserve existing unrelated records and make repeated seeding idempotent.
 - Activity tracking approach: Validate `userId` and `teamId` as ObjectIds, verify that both referenced records exist, and validate the activity fields before creation. Store the submitted user/team/type/minutes, compute positive points from the activity, and set `occurredAt`; expose list and create endpoints through `/api/activities`.
 - Team management approach: Require `name` and `mascot`, default `members` to an empty array, preserve submitted team fields, and validate the members as ObjectIds. Reject missing names with `400`; expose team creation and listing through `/api/teams`.
 - Leaderboard approach: Aggregate activity points by team, sort by `totalPoints` descending, assign ranks in sorted 1-based order, and map team names to the response shape in `/api/leaderboard`.
@@ -48,5 +48,4 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
   - Verified result: TypeScript check passes with `tsc --noEmit`.
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
   - Verified result: TypeScript check and Vite production build pass.
-
-!add comment for step2
+  
