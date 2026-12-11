@@ -48,3 +48,5 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
   - Verified result: TypeScript check passes with `tsc --noEmit`.
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
   - Verified result: TypeScript check and Vite production build pass.
+
+!add comment for step2
