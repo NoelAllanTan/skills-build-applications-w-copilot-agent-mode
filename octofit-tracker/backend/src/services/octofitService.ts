@@ -54,13 +54,13 @@ export async function createTeam(input: unknown) {
   if (!Array.isArray(members) || !members.every(isObjectId)) {
     badRequest('Members must be an array of valid user IDs');
   }
-  if (members.length > 0) {
-    const uniqueMemberIds = [...new Set(members)];
+  const uniqueMemberIds = [...new Set(members.map((id) => id.toLowerCase()))];
+  if (uniqueMemberIds.length > 0) {
     const existingMembers = await User.countDocuments({ _id: { $in: uniqueMemberIds } });
     if (existingMembers !== uniqueMemberIds.length) throw Object.assign(new Error('One or more team members were not found'), { status: 404 });
   }
 
-  return Team.create({ name: name.trim(), mascot: mascot.trim(), members });
+  return Team.create({ name: name.trim(), mascot: mascot.trim(), members: uniqueMemberIds });
 }
 
 export async function getLeaderboard() {
